@@ -26,8 +26,7 @@
     </section>
 
     <section class="section-head">
-      <div><div class="eyebrow">ИТОГИ</div><h2 id="period">Декабрь 2026</h2></div>
-      <div class="month-nav"><button id="prev" aria-label="Предыдущий месяц">‹</button><button id="next" aria-label="Следующий месяц">›</button></div>
+      <div><div class="eyebrow">ИТОГИ ЗА СЕГОДНЯ</div><h2 id="period">Сегодня</h2></div>
     </section>
 
     <section class="totals">
@@ -47,9 +46,10 @@
     </section>
 
     <section class="section-head compact"><div><div class="eyebrow">БЫСТРОЕ ДОБАВЛЕНИЕ</div><h2>Продажи</h2></div></section>
-    <section class="card history-card"><div class="section-head compact"><h2>Продажи за сегодня</h2><small class="muted">История</small></div><div id="salesHistory" class="sales-history"><div class="empty-state">Пока нет продаж</div></div></section>
     <section class="tiles" id="salesTiles"><div class="empty-state">Добавь категории продаж в настройках</div></section>
     <button class="extra-income" id="extraIncome"><span>＋</span><div><b>Дополнительный доход</b><small>Услуги и другие поступления</small></div><span class="chevron">›</span></button>
+    <section class="card history-card"><div class="section-head compact"><h2>Продажи за сегодня</h2><small class="muted">История</small></div><div id="salesHistory" class="sales-history"><div class="empty-state">Пока нет операций</div></div></section>
+    <button class="cash-tool" id="openCashCalc" type="button"><span class="cash-tool-icon">₽</span><span><b>Калькулятор кассы</b><small>Расчёт наличных в конце смены</small></span><strong>›</strong></button>
 
     </div>
 
@@ -63,7 +63,7 @@
 
     <section id="analyticsScreen" class="screen secondary-screen">
       <header class="topbar"><div><div class="eyebrow">ТВОИ РЕЗУЛЬТАТЫ</div><h1>Аналитика</h1></div></header>
-      <div class="period-pills"><button class="selected" data-analytics-period="month">Месяц</button><button data-analytics-period="year">Год</button><button data-analytics-period="all">Всё время</button></div>
+      <div class="period-pills"><button class="selected" data-analytics-period="month">Месяц</button><button data-analytics-period="year">Год</button><button data-analytics-period="all">Всё время</button></div><div class="analytics-month-nav" id="analyticsMonthNav"><button type="button" id="analyticsPrevMonth" aria-label="Предыдущий месяц">‹</button><strong id="analyticsMonthLabel"></strong><button type="button" id="analyticsNextMonth" aria-label="Следующий месяц">›</button></div>
       <div class="totals analytics-totals"><article class="total-card primary"><span>Основной заработок</span><strong id="analyticsMain">0 ₽</strong><small>Смены · продажи · премии</small></article><article class="total-card secondary"><span>Полный доход</span><strong id="analyticsFull">0 ₽</strong><small>С дополнительным доходом</small></article></div>
       <div class="card stat-card"><div class="eyebrow">СМЕНЫ</div><strong id="analyticsShifts">0</strong><small>Количество смен</small></div>
       <div class="card stat-card"><div class="eyebrow">ПРОДАЖИ</div><strong id="analyticsSales">0 ₽</strong><small>Общая сумма продаж</small></div>
@@ -73,48 +73,31 @@
 
     <section id="settingsScreen" class="screen secondary-screen">
       <header class="topbar"><div><div class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</div><h1>Настройки</h1></div></header>
-      <div class="settings-group">
-        
-      <div class="settings-group account-sync-card">
+      <button type="button" class="profile-entry" id="openProfile"><span class="profile-avatar" id="profileAvatar">S</span><span class="profile-entry-copy"><b id="profileDisplayName">Мой профиль</b><small id="profileDisplayInfo">Имя и личная информация</small></span><strong>›</strong></button>
+      <div class="settings-group cloud-sync-card">
         <div class="eyebrow">АККАУНТ И СИНХРОНИЗАЦИЯ</div>
-        <div id="syncStatus" class="sync-status" role="status">Подключение к Supabase не выполнено</div>
-        <label class="setting-label" for="accountEmail">Электронная почта</label>
-        <input id="accountEmail" type="email" autocomplete="email" placeholder="name@example.com">
-        <label class="setting-label" for="accountPassword">Пароль</label>
-        <input id="accountPassword" type="password" autocomplete="current-password" placeholder="Не менее 6 символов">
-        <div class="account-actions">
-          <button type="button" class="account-primary" id="accountSignIn">Войти</button>
-          <button type="button" class="account-secondary" id="accountSignUp">Создать аккаунт</button>
+        <div id="cloudSyncStatus" class="cloud-sync-status">Синхронизация пока не настроена</div>
+        <div id="cloudAuthFields">
+          <label for="cloudEmail">Электронная почта</label><input id="cloudEmail" type="email" autocomplete="email" placeholder="name@example.com">
+          <label for="cloudPassword">Пароль</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Не менее 6 символов">
+          <div class="cloud-auth-actions">
+            <button type="button" class="submit" id="cloudSignIn">Войти</button>
+            <button type="button" class="secondary-action" id="cloudSignUp">Создать аккаунт</button>
+          </div>
+          <button type="button" class="text-button cloud-resend" id="cloudResendConfirmation">Отправить письмо подтверждения повторно</button>
         </div>
-        <button type="button" class="account-secondary account-logout" id="accountSignOut" hidden>Выйти из аккаунта</button>
-        <small class="muted" id="accountHint">После подключения один аккаунт будет работать на ноутбуке и нескольких телефонах. Данные разных аккаунтов изолированы.</small>
+        <div id="cloudSignedIn" hidden><div id="cloudAccountEmail" class="muted"></div><button type="button" class="secondary-action" id="cloudSyncNow">Синхронизировать сейчас</button><button type="button" class="danger-action" id="cloudSignOut">Выйти из аккаунта</button></div>
+        <small class="muted">После подключения один аккаунт будет работать на ноутбуке и нескольких телефонах. Данные разных аккаунтов изолированы.</small>
       </div>
-
-      <div class="eyebrow">РАБОТА</div>
+      <div class="settings-group">
+        <div class="eyebrow">РАБОТА</div>
         <button class="setting-row" id="settingsWorkplaces"><span><b>Мои места работы</b><small>Добавление, цвета и управление</small></span><strong>›</strong></button>
         <button class="setting-row" id="settingsShift"><span><b>Оплата и график смен</b><small>Время работы, ставка за час или за день</small></span><strong>›</strong></button>
         <button class="setting-row" id="settingsCategories"><span><b>Категории продаж</b><small>Создание категорий и процент начисления</small></span><strong>›</strong></button>
       </div>
       <div class="settings-group">
-        <div class="eyebrow">ФУНКЦИИ ПРИЛОЖЕНИЯ</div>
-        <label class="setting-row"><span><b>Дополнительный доход</b><small>Отдельные заработки вне зарплаты</small></span><input id="featureExtra" type="checkbox" checked></label>
-        <label class="setting-row"><span><b>Калькулятор кассы</b><small>Расчёт наличных к выдаче</small></span><input id="featureCash" type="checkbox"></label>
-        <label class="setting-row"><span><b>Сверхурочные</b><small>Учёт переработанных часов</small></span><input id="featureOvertime" type="checkbox"></label>
-        <label class="setting-row"><span><b>Премии</b><small>Дополнительные начисления</small></span><input id="featureBonus" type="checkbox" checked></label>
-      </div>
-      <div class="settings-group">
-        <div class="eyebrow">ПРОФИЛЬ И НАПОМИНАНИЯ</div>
-        <label class="setting-label" for="profileName">Имя</label><input id="profileName" type="text" placeholder="Как к тебе обращаться">
-        <label class="setting-label" for="profileEmail">Почта (необязательно)</label><input id="profileEmail" type="email" placeholder="Для информации профиля">
-        <label class="setting-row"><span><b>Напоминания</b><small>Локальные уведомления браузера</small></span><input id="remindersEnabled" type="checkbox"></label>
-        <label class="setting-label" for="reminderOpen">Открыть смену</label><input id="reminderOpen" type="time" value="09:45">
-        <label class="setting-label" for="reminderClose">Закрыть смену</label><input id="reminderClose" type="time" value="20:15">
-        <label class="setting-label" for="reminderSales">Внести продажи</label><input id="reminderSales" type="time" value="20:30">
-        <small class="muted">Напоминания работают при открытом приложении и разрешённых уведомлениях.</small>
-      </div>
-      <div class="settings-group">
         <div class="eyebrow">ВНЕШНИЙ ВИД</div>
-        <label class="setting-label" for="themeSelect">Цветовая тема</label><select id="themeSelect" class="theme-select"><option value="lavender">Lavender</option><option value="ocean">Ocean</option><option value="sage">Sage</option><option value="sand">Sand</option><option value="graphite">Graphite</option></select>
+        <label class="setting-label" for="themeSelect">Цветовая тема</label><select id="themeSelect" class="theme-select"><option value="lavender">Лавандовая</option><option value="ocean">Океанская</option><option value="sage">Мятная</option><option value="sand">Янтарная</option><option value="graphite">Графитовая</option></select>
       </div>
       <div class="settings-group">
         <div class="eyebrow">ДАННЫЕ</div>
@@ -146,15 +129,16 @@
     </form>
   </dialog>
   <dialog id="entryDialog">
-    <form method="dialog" id="entryForm">
+    <form method="dialog" id="entryForm" novalidate>
       <div class="dialog-top"><div><div class="eyebrow" id="dialogEyebrow">НОВАЯ ОПЕРАЦИЯ</div><h2 id="dialogTitle">Продажа</h2></div><button class="close" type="button" id="closeEntry" aria-label="Закрыть">×</button></div>
+      <label for="entryDate">Дата операции</label><input id="entryDate" type="date" required>
       <label>Способ оплаты</label>
       <div class="payment-choice"><button type="button" class="selected" data-payment="Карта">Карта</button><button type="button" data-payment="Наличные">Наличные</button></div>
       <div id="normalAmountFields"><label for="amount">Сумма продажи, ₽</label><input id="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="Например, 2500" required></div>
       <div id="fixedSaleFields" hidden><label for="fixedVariantSelect">Вариант товара</label><select id="fixedVariantSelect" class="theme-select"></select><label for="fixedQuantity">Количество</label><input id="fixedQuantity" type="number" min="1" step="1" value="1" inputmode="numeric"><div id="fixedSalePreview" class="fixed-preview"></div></div>
       <label for="comment">Комментарий <span class="muted">(необязательно)</span></label>
       <input id="comment" type="text" placeholder="Например, установка приложений">
-      <button class="submit" value="save">Сохранить</button>
+      <button class="submit" type="button" id="saveEntry">Готово</button>
     </form>
   </dialog>
 
@@ -200,6 +184,31 @@
       <button class="submit" value="save">Сохранить настройки</button>
     </form>
   </dialog>
+  <dialog id="profileDialog">
+    <form method="dialog" id="profileForm">
+      <div class="dialog-top"><div><div class="eyebrow">ЛИЧНАЯ ИНФОРМАЦИЯ</div><h2>Профиль</h2></div><button class="close" type="button" id="closeProfile">×</button></div>
+      <label for="profileName">Имя</label><input id="profileName" type="text" maxlength="50" placeholder="Как к тебе обращаться">
+      <label for="profileEmail">Почта (необязательно)</label><input id="profileEmail" type="email" placeholder="Для информации профиля">
+      <button class="submit" type="button" id="saveProfile">Сохранить</button>
+    </form>
+  </dialog>
+
+  <dialog id="bulkShiftDialog">
+    <form method="dialog" id="bulkShiftForm">
+      <div class="dialog-top"><div><div class="eyebrow">ПЛАНИРОВАНИЕ</div><h2>Добавить смены</h2></div><button class="close" id="closeBulkShift" value="cancel">×</button></div>
+      <p class="muted">Выбери период и дни недели. Смены добавятся с настройками выбранного места работы.</p>
+      <div class="form-grid">
+        <div><label for="bulkStart">С даты</label><input id="bulkStart" type="date" required></div>
+        <div><label for="bulkEnd">По дату</label><input id="bulkEnd" type="date" required></div>
+      </div>
+      <div class="quick-periods"><button type="button" id="bulkThisMonth">Текущий месяц</button><button type="button" id="bulkNextMonth">Следующий месяц</button></div>
+      <label>Дни недели</label>
+      <div class="weekday-picks">
+        <label><input type="checkbox" value="1" checked> Пн</label><label><input type="checkbox" value="2" checked> Вт</label><label><input type="checkbox" value="3" checked> Ср</label><label><input type="checkbox" value="4" checked> Чт</label><label><input type="checkbox" value="5" checked> Пт</label><label><input type="checkbox" value="6"> Сб</label><label><input type="checkbox" value="0"> Вс</label>
+      </div>
+      <button class="submit" value="save">Добавить смены за период</button>
+    </form>
+  </dialog>
   <dialog id="shiftDialog">
     <form method="dialog" id="shiftForm">
       <div class="dialog-top"><div><div class="eyebrow">УЧЁТ СМЕНЫ</div><h2 id="shiftDialogTitle">Добавить смену</h2></div><button class="close" id="closeShift" value="cancel">×</button></div>
@@ -216,7 +225,19 @@
       <button class="submit" value="save">Сохранить смену</button><button type="button" class="shift-remove" id="deleteShift" hidden>Удалить смену</button>
     </form>
   </dialog>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <dialog id="cashCalcDialog">
+    <div class="dialog-top"><div><div class="eyebrow">ЗАКРЫТИЕ СМЕНЫ</div><h2>Калькулятор кассы</h2></div><button class="close" type="button" id="closeCashCalc" aria-label="Закрыть калькулятор">×</button></div>
+    <p class="cash-context" id="cashCalcContext">Суммы за сегодня автоматически берутся из операций выбранного места работы.</p>
+    <label for="cashOpening">Деньги в кассе на начало смены, ₽</label><input id="cashOpening" type="number" min="0" step="0.01" placeholder="Введи начальный остаток">
+    <label for="cashCard">Оплата картой за сегодня, ₽</label><input id="cashCard" type="text" inputmode="decimal" value="0 ₽" readonly aria-readonly="true">
+    <label for="cashPaid">Оплата наличными за сегодня, ₽</label><input id="cashPaid" type="text" inputmode="decimal" value="0 ₽" readonly aria-readonly="true">
+    <label for="cashExtra">Дополнительный доход за сегодня, ₽</label><input id="cashExtra" type="text" inputmode="decimal" value="0 ₽" readonly aria-readonly="true">
+    <div class="cash-results"><div><span>К выдаче из кассы наличными</span><strong id="cashToGive">0 ₽</strong></div><div><span>Остаток кассы</span><strong id="cashRemaining">0 ₽</strong></div></div>
+    <small class="muted">Продажи и дополнительный доход обновляются автоматически из записей за сегодня. Изменяется только начальный остаток кассы. Расчёт не меняет заработок или историю.</small>
+  </dialog>
   <script src="app.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="cloud-sync.js"></script>
 </body>
 </html>
