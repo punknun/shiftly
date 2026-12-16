@@ -239,6 +239,17 @@
       <button class="submit" value="save">Сохранить смену</button><button type="button" class="shift-remove" id="deleteShift" hidden>Удалить смену</button>
     </form>
   </dialog>
+  <dialog id="shiftDeleteDialog" class="confirm-dialog" aria-labelledby="shiftDeleteTitle">
+    <div class="confirm-icon" aria-hidden="true">!</div>
+    <div class="eyebrow">ПОДТВЕРЖДЕНИЕ</div>
+    <h2 id="shiftDeleteTitle">Удалить смену?</h2>
+    <p class="confirm-message" id="shiftDeleteMessage">Смена будет удалена из календаря.</p>
+    <p class="confirm-warning">Это действие нельзя отменить.</p>
+    <div class="confirm-actions">
+      <button type="button" class="confirm-cancel" id="cancelShiftDelete">Отмена</button>
+      <button type="button" class="confirm-delete" id="confirmShiftDelete">Удалить смену</button>
+    </div>
+  </dialog>
   <dialog id="cashCalcDialog">
     <div class="dialog-top"><div><div class="eyebrow">ЗАКРЫТИЕ СМЕНЫ</div><h2>Калькулятор кассы</h2></div><button class="close" type="button" id="closeCashCalc" aria-label="Закрыть калькулятор">×</button></div>
     <p class="cash-context" id="cashCalcContext">Суммы за сегодня автоматически берутся из операций выбранного места работы.</p>

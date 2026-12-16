@@ -56,13 +56,34 @@ else localStorage.removeItem('shiftly_active_workplace');
 })();
 let editingWorkplaceId=null;
 const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+let pendingShiftDeleteId=null;
+const shiftDeleteDialog=document.querySelector('#shiftDeleteDialog');
+function requestShiftDelete(id){
+ const shift=shifts.find(x=>x.id===id);if(!shift)return;
+ const workplace=workplaces.find(x=>x.id===shift.workplaceId);
+ const date=new Date(localDateKey(shift.date)+'T12:00:00');
+ const dateText=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(date);
+ document.querySelector('#shiftDeleteMessage').textContent=`${dateText}${workplace?` · ${workplace.name}`:''}`;
+ pendingShiftDeleteId=id;shiftDeleteDialog.showModal();
+}
+function performShiftDelete(){
+ if(!pendingShiftDeleteId)return;
+ const id=pendingShiftDeleteId;pendingShiftDeleteId=null;
+ shifts=shifts.filter(x=>x.id!==id);saveShifts();
+ if(editingShiftId===id){editingShiftId=null;shiftDialog.close();}
+ shiftDeleteDialog.close();renderTotals();renderCalendar();renderCalendarDay();renderAnalytics();
+}
+document.querySelector('#cancelShiftDelete').onclick=()=>{pendingShiftDeleteId=null;shiftDeleteDialog.close();};
+document.querySelector('#confirmShiftDelete').onclick=performShiftDelete;
+shiftDeleteDialog.addEventListener('click',e=>{if(e.target===shiftDeleteDialog){pendingShiftDeleteId=null;shiftDeleteDialog.close();}});
+
 function saveWorkplaces(){localStorage.setItem('shiftly_workplaces',JSON.stringify(workplaces));window.ShiftlyCloud?.scheduleSync();if(typeof refreshExportWorkplaces==='function')refreshExportWorkplaces();}
 function saveEntries(){localStorage.setItem('shiftly_entries',JSON.stringify(entries));window.ShiftlyCloud?.scheduleSync();}
 function activeWorkplace(){return workplaces.find(w=>w.id===activeWorkplaceId&&!w.archived)||workplaces.find(w=>!w.archived)||null;}
 function renderWorkplace(){const w=activeWorkplace();const b=document.querySelector('#workplace');if(w){activeWorkplaceId=w.id;localStorage.setItem('shiftly_active_workplace',w.id);b.innerHTML=`${escapeHtml(w.name)} <span>⌄</span>`;b.style.borderLeft=`4px solid ${w.color}`;}else{activeWorkplaceId='';localStorage.removeItem('shiftly_active_workplace');b.textContent='＋ Добавить место работы';b.style.borderLeft='0';}renderTotals();renderSalesTiles();renderSalesHistory();}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderTotals(){const w=activeWorkplace();const today=localDateKey(new Date());const relevant=entries.filter(x=>x.workplaceId===(w?.id||'')&&String(x.date).slice(0,10)===today);const workShifts=shifts.filter(x=>x.workplaceId===(w?.id||'')&&localDateKey(x.date)===today);const shiftSum=workShifts.reduce((s,x)=>s+(Number(x.earnings)||0),0);const sales=relevant.filter(x=>x.kind==='sale').reduce((s,x)=>s+(Number(x.accrued)||0),0)+relevant.filter(x=>x.kind==='bonus').reduce((s,x)=>s+x.amount,0);const extra=relevant.filter(x=>x.kind==='extra').reduce((s,x)=>s+x.amount,0);const main=shiftSum+sales;document.querySelector('#mainTotal').textContent=money(main);document.querySelector('#fullTotal').textContent=money(main+extra);renderTodayShift();if(typeof updateCashCalc==='function')updateCashCalc();} 
-function renderTodayShift(){const w=activeWorkplace();const today=localDateKey(new Date());const s=shifts.find(x=>x.workplaceId===(w?.id||'')&&localDateKey(x.date)===today);const card=document.querySelector('#shiftCard');if(!s){card.innerHTML='<div class="empty-state">Смена ещё не добавлена</div>';return;}const hours=Number(s.hours)||0;card.innerHTML=`<div class="shift-details"><div><strong>${s.start||'—'} — ${s.end||'—'}</strong><small>${hours.toLocaleString('ru-RU')} ч · перерыв ${Number(s.breakMinutes)||0} мин</small></div><div class="shift-amount"><strong>${money(Number(s.earnings)||0)}</strong><small>${s.payType==='fixed'?'За смену':'Почасовая'}</small></div></div><button type="button" class="shift-remove" id="removeTodayShift">Удалить смену</button>`;document.querySelector('#removeTodayShift').onclick=()=>{shifts=shifts.filter(x=>x.id!==s.id);saveShifts();renderTotals();renderCalendar();renderCalendarDay();renderAnalytics();};}
+function renderTodayShift(){const w=activeWorkplace();const today=localDateKey(new Date());const s=shifts.find(x=>x.workplaceId===(w?.id||'')&&localDateKey(x.date)===today);const card=document.querySelector('#shiftCard');if(!s){card.innerHTML='<div class="empty-state">Смена ещё не добавлена</div>';return;}const hours=Number(s.hours)||0;card.innerHTML=`<div class="shift-details"><div><strong>${s.start||'—'} — ${s.end||'—'}</strong><small>${hours.toLocaleString('ru-RU')} ч · перерыв ${Number(s.breakMinutes)||0} мин</small></div><div class="shift-amount"><strong>${money(Number(s.earnings)||0)}</strong><small>${s.payType==='fixed'?'За смену':'Почасовая'}</small></div></div><button type="button" class="shift-remove" id="removeTodayShift">Удалить смену</button>`;document.querySelector('#removeTodayShift').onclick=()=>requestShiftDelete(s.id);}
 function totals(){renderTotals();}
 function openEntry(type,cat='',catConfig=null,date=localDateKey(new Date())){editingEntryId=null;kind=type;category=cat;payment='Карта';title.textContent=type==='extra'?'Дополнительный доход':cat;eyebrow.textContent=type==='extra'?'ДОПОЛНИТЕЛЬНЫЙ ДОХОД':'НОВАЯ ПРОДАЖА';amount.value='';comment.value='';document.querySelector('#entryDate').value=date;window.currentCategoryConfig=catConfig;const fixed=type==='sale'&&catConfig?.mode==='fixed';document.querySelector('#normalAmountFields').hidden=fixed;document.querySelector('#fixedSaleFields').hidden=!fixed;amount.required=!fixed||type==='extra';if(fixed){const variants=catConfig.variants||[];document.querySelector('#fixedVariantSelect').innerHTML=variants.map((v,i)=>`<option value="${i}">${money(v.price)} → ${money(v.accrual)} в зарплату</option>`).join('');document.querySelector('#fixedQuantity').value=1;updateFixedPreview();}document.querySelectorAll('[data-payment]').forEach(b=>b.classList.toggle('selected',b.dataset.payment===payment));dialog.showModal();}
 function updateFixedPreview(){const cfg=window.currentCategoryConfig;const v=cfg?.variants?.[Number(document.querySelector('#fixedVariantSelect').value)]||cfg?.variants?.[0];const qty=Math.max(1,Number(document.querySelector('#fixedQuantity').value)||1);const el=document.querySelector('#fixedSalePreview');if(!v){el.textContent='Сначала добавь варианты товара в настройках категории.';return;}el.innerHTML=`Сумма продажи: <b>${money(v.price*qty)}</b><br>Начисление в зарплату: <b>${money(v.accrual*qty)}</b>`;}
@@ -112,7 +133,7 @@ document.querySelector('#period').textContent='Сегодня';
 const shiftDialog=document.querySelector('#shiftDialog');let shiftPayType='fixed';
 document.querySelector('#addShift').onclick=()=>addShiftFromDefaults(localDateKey(new Date()));
 document.querySelector('#closeShift').onclick=()=>{editingShiftId=null;shiftDialog.close();};
-document.querySelector('#deleteShift').onclick=()=>{if(!editingShiftId)return;if(confirm('Удалить смену?')){shifts=shifts.filter(s=>s.id!==editingShiftId);editingShiftId=null;saveShifts();shiftDialog.close();renderTotals();renderCalendar();renderCalendarDay();renderAnalytics();}};
+document.querySelector('#deleteShift').onclick=()=>{if(editingShiftId)requestShiftDelete(editingShiftId);};
 document.querySelectorAll('[data-shift-pay]').forEach(b=>b.onclick=()=>{shiftPayType=b.dataset.shiftPay;document.querySelectorAll('[data-shift-pay]').forEach(x=>x.classList.toggle('selected',x===b));});
 document.querySelector('#shiftForm').addEventListener('submit',e=>{
  if(e.submitter?.value!=='save')return;e.preventDefault();
@@ -214,7 +235,7 @@ function addShiftFromDefaults(date){
 }
 document.querySelector('#calendarAdd').onclick=()=>openBulkShiftDialog();
 document.querySelector('#calendarAddShift').onclick=()=>addShiftFromDefaults(selectedCalendarDate);
-document.querySelector('#calendarDeleteShift').onclick=()=>{const w=activeWorkplace();if(!w)return;const row=shifts.find(x=>x.workplaceId===w.id&&localDateKey(x.date)===selectedCalendarDate);if(!row)return;if(confirm(`Удалить смену за ${new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long'}).format(new Date(selectedCalendarDate+'T12:00:00'))} в месте «${w.name}»?`)){shifts=shifts.filter(x=>x.id!==row.id);saveShifts();renderCalendar();renderCalendarDay();renderTotals();renderAnalytics();}};
+document.querySelector('#calendarDeleteShift').onclick=()=>{const w=activeWorkplace();if(!w)return;const row=shifts.find(x=>x.workplaceId===w.id&&localDateKey(x.date)===selectedCalendarDate);if(row)requestShiftDelete(row.id);};
 
 // Массовое добавление смен за выбранный период и дни недели.
 const bulkShiftDialog=document.querySelector('#bulkShiftDialog');
