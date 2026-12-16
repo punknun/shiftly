@@ -27,84 +27,14 @@ select{width:100%;border:1px solid #e8e4ed;border-radius:12px;padding:13px;backg
 
 .history-card{margin-top:14px;padding:14px}.sales-history{display:flex;flex-direction:column;gap:8px}.history-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0edf3}.history-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.history-info small{font-size:11px;color:#928c9b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-row>strong{font-size:13px;white-space:nowrap}.history-actions{display:flex;gap:4px}.history-actions button{border:0;border-radius:8px;background:#f3eff8;color:#7862a3;padding:6px 8px;font-size:11px}.shift-edit-row{width:100%;border:0;background:transparent;text-align:left;color:inherit;padding:8px 0}.analytics-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.analytics-split .stat-card{padding:14px}.analytics-split strong{font-size:20px;display:block;margin:8px 0}.setting-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
 
-/* Shiftly v15: brighter, clearer visual hierarchy */
-:root{--accent:#8054d6;--accent-soft:#eadfff}
-body{background:#f8f4ff}
-.app{background:transparent}
-.primary{background:linear-gradient(135deg,#e9ddff 0%,#f2eaff 100%);border:1px solid #dfceff}
-.secondary{background:linear-gradient(135deg,#e6f5ff 0%,#f3faff 100%);border:1px solid #d5ecff}
-.tile{border-color:#e5dcf5;box-shadow:0 4px 14px #7452a00c;min-height:74px}
-.tile-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
-.tile-copy b{line-height:1.25}
-.category-rate{display:block;font-size:12px;color:#7545c6;font-weight:800;line-height:1.2}
-.tile-icon{background:#e8dcff;color:#7545c6;flex:none}
-.extra-income{background:linear-gradient(110deg,#ddf8e9,#e9f8ff);color:#176b4a;border:1px solid #ccefdc}
-.extra-income>span:first-child{background:#c9f0d9;color:#168454}
-.bottom-nav .active{color:#7545c6}
-.submit{background:linear-gradient(110deg,#8054d6,#a05be8)}
-.payment-choice button.selected,.calendar-day.selected,.period-pills button.selected{background:#eee5ff;border-color:#cdb8ff;color:#7041c3}
-.calendar-day.has-shift:after{background:#8c55e8}
-.shift-amount,.category-setting-tile strong{color:#7545c6}
-.profile-entry{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:14px 15px;margin:0 0 14px;border:1px solid #e3d6fa;border-radius:18px;background:linear-gradient(110deg,#f0e8ff,#eaf6ff);color:#302d39}
-.profile-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#8054d6;color:#fff;font-size:18px;font-weight:800}
-.profile-entry-copy{flex:1;min-width:0}.profile-entry-copy b,.profile-entry-copy small{display:block}.profile-entry-copy b{font-size:14px}.profile-entry-copy small{font-size:11px;color:#81758f;margin-top:4px}.profile-entry>strong{font-size:23px;color:#8054d6}
-.calendar-entry-actions{margin-top:16px;padding-top:13px;border-top:1px solid #eee8f6}.calendar-entry-actions>b{font-size:12px;color:#766a88}.calendar-sale-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.calendar-sale-buttons button{border:1px solid #dfd1f6;background:#f6f0ff;color:#7144bd;border-radius:10px;padding:9px 11px;font-size:11px;font-weight:700}.calendar-sale-buttons button:last-child{background:#e7f8ee;border-color:#ccebd8;color:#19734e}
-.history-card{margin-top:18px;margin-bottom:12px;border-color:#e8e0f3}.history-row:last-child{border-bottom:0}
-@media(min-width:520px){.app{background:#f8f4ff}}
-
-
-/* Массовое планирование смен */
-.quick-periods{display:flex;gap:8px;margin:10px 0 16px;flex-wrap:wrap}
-.quick-periods button{border:1px solid var(--border,#e6e3ed);background:var(--app-bg,#fff);color:var(--text,#333);border-radius:999px;padding:9px 13px;font:inherit}
-.weekday-picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:8px 0 18px}
-.weekday-picks label{display:flex;align-items:center;gap:6px;background:var(--accent-soft,#f1efff);border-radius:12px;padding:10px 8px;font-size:14px}
-.weekday-picks input{accent-color:var(--accent,#7770c8);width:16px;height:16px}
-#bulkShiftDialog{width:min(440px,calc(100% - 28px))}
-
-
-/* Shiftly v18: selected-day earnings and operation details */
-.day-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;border:1px solid #e4d8fa;border-radius:15px;background:linear-gradient(120deg,#f1eaff,#eaf7ff);margin-bottom:16px}
-.day-summary>div small{display:block;color:#81758f;font-size:10px;margin-bottom:5px}.day-summary>div strong{font-size:20px;color:#6840b3}.day-summary p{grid-column:1/-1;margin:0;color:#7d7489;font-size:10px;line-height:1.5}
-.day-detail-section{margin:8px 0 14px}.day-detail-section>b,.day-operations>b{display:block;font-size:12px;color:#716681;margin-bottom:8px}
-.day-operation-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f0edf3}.day-operation-row>div:first-child{flex:1;min-width:0}.day-operation-row>div:first-child b,.day-operation-row>div:first-child small{display:block}.day-operation-row>div:first-child b{font-size:12px}.day-operation-row>div:first-child small{font-size:10px;color:#91899d;margin-top:4px;line-height:1.4}.day-operation-row>strong{font-size:11px;color:#6840b3;white-space:nowrap}.day-operations{margin:12px 0}
-
-.cash-tool{width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;margin:0 0 18px;border:1px solid #e8e2f0;border-radius:16px;background:#fff;color:#373242;text-align:left}.cash-tool-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#fff0d9;color:#b87925;font-weight:800;font-size:17px}.cash-tool span:nth-child(2){flex:1}.cash-tool b,.cash-tool small{display:block}.cash-tool b{font-size:12px}.cash-tool small{font-size:10px;color:#9691a0;margin-top:3px}.cash-tool strong{font-size:22px;color:#9691a0}.cash-results{display:grid;gap:10px;margin:18px 0 12px}.cash-results>div{padding:14px;border-radius:14px;background:#f5f1fa}.cash-results span{display:block;font-size:11px;color:#777184}.cash-results strong{display:block;font-size:22px;margin-top:7px;color:#6f579f}
-.analytics-month-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-8px 0 16px;padding:8px 12px;border:1px solid #efedf3;border-radius:14px;background:#fff}.analytics-month-nav[hidden]{display:none}.analytics-month-nav button{width:34px;height:32px;border:0;border-radius:10px;background:#f0ebf8;color:#765ca8;font-size:22px}.analytics-month-nav strong{text-transform:capitalize;font-size:13px;color:#494354}
-
-/* Read-only totals in the till calculator are populated from today's saved records. */
-#cashCalcDialog input[readonly]{background:#f5f2f8;color:#625b6e;border-color:#e8e2ef;cursor:default;font-weight:650}
-.cash-context{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#f3eef9;color:#756b83;font-size:12px;line-height:1.45}
-
-/* Shiftly v26: bright Russian color themes, applied consistently across the interface. */
-:root{--accent:#8B35F5;--accent-soft:#EAD8FF;--accent-deep:#6421C3;--accent-border:#D8BFFF;--app-bg:#F8F2FF}
-body{background:var(--app-bg)}
-@media(min-width:520px){.app{background:var(--app-bg)}}
-.total-card.primary{background:linear-gradient(135deg,var(--accent-soft),color-mix(in srgb,var(--accent-soft) 48%,white));border:1px solid var(--accent-border)}
-.bottom-nav .active{color:var(--accent);font-weight:800}
-.avatar{background:var(--accent-soft);color:var(--accent-deep)}
-.tile-icon{background:var(--accent-soft);color:var(--accent-deep)}
-.category-rate,.category-mode-label,.category-setting-tile strong,.shift-amount{color:var(--accent-deep)}
-.submit{background:linear-gradient(110deg,var(--accent),var(--accent-deep))}
-.payment-choice button.selected,.calendar-day.selected,.period-pills button.selected{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-deep)}
-.calendar-day.has-shift:after{background:var(--accent)}
-.calendar-day.today{outline-color:var(--accent-border)}
-.calendar-day.selected{box-shadow:inset 0 0 0 1px var(--accent-border)}
-.month-nav button,.analytics-month-nav button{color:var(--accent-deep);background:var(--accent-soft)}
-.analytics-month-nav{border-color:var(--accent-border)}
-.profile-entry{border-color:var(--accent-border);background:linear-gradient(110deg,var(--accent-soft),color-mix(in srgb,var(--accent-soft) 42%,white))}
-.profile-avatar{background:var(--accent);color:#fff}
-.profile-entry>strong{color:var(--accent-deep)}
-.workplace-tile.selected{outline-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 50%,white)}
-.add-workplace-tile,.add-category-button{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-deep)}
-.edit-workplace,.setting-row strong{color:var(--accent)}
-.category-setting-tile{border-color:var(--accent-border)}
-.category-setting-tile .tile-icon{background:var(--accent-soft);color:var(--accent-deep)}
-.calendar-sale-buttons button{border-color:var(--accent-border);background:var(--accent-soft);color:var(--accent-deep)}
-.day-summary{border-color:var(--accent-border);background:linear-gradient(120deg,var(--accent-soft),color-mix(in srgb,var(--accent-soft) 45%,white))}
-.day-summary>div strong,.day-operation-row>strong{color:var(--accent-deep)}
-.cash-results>div{background:var(--accent-soft)}
-.cash-results strong{color:var(--accent-deep)}
-.fixed-preview{background:var(--accent-soft);color:var(--accent-deep)}
-
-/* Cloud account and synchronization */
-.cloud-sync-status{padding:10px 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent-deep);font-size:12px;font-weight:650;margin:10px 0}.cloud-auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cloud-auth-actions .submit{margin-top:12px}.cloud-auth-actions .secondary-action{margin-top:12px}.cloud-sync-card input{margin-bottom:4px}.cloud-sync-card [hidden]{display:none!important}
+/* Аккаунт и облачная синхронизация */
+.sync-status{padding:12px 14px;margin:12px 0;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:650}
+.sync-status.error{background:#fdeaea;color:#a52b2b}
+.sync-status.success{background:#e8f5ec;color:#247344}
+.account-sync-card input[type=email],.account-sync-card input[type=password]{width:100%;box-sizing:border-box;margin:6px 0 12px;padding:13px 14px;border:1px solid #e5e1eb;border-radius:13px;background:#fff;color:#222;font:inherit}
+.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.account-primary,.account-secondary{min-height:46px;border-radius:13px;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer}
+.account-primary{border:0;background:var(--accent);color:white}
+.account-secondary{border:1px solid #e5e1eb;background:transparent;color:inherit}
+.account-logout{width:100%;margin:2px 0 12px}
+.account-sync-card button:disabled{opacity:.55;cursor:wait}
