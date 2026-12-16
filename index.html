@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5fb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Shiftly">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Shiftly</title>
+</head>
+<body>
+  <main class="app">
+    <div id="homeScreen" class="screen active-screen">
+    <header class="topbar">
+      <div><div class="eyebrow">ТВОЙ РАБОЧИЙ ДЕНЬ</div><h1>Shiftly</h1></div>
+      <button class="avatar" aria-label="Настройки">S</button>
+    </header>
+
+    <section class="workplace card">
+      <span class="muted">Место работы</span>
+      <button class="workplace-select" id="workplace">Моё место работы <span>⌄</span></button>
+    </section>
+
+    <section class="section-head">
+      <div><div class="eyebrow">ИТОГИ ЗА СЕГОДНЯ</div><h2 id="period">Сегодня</h2></div>
+    </section>
+
+    <section class="totals">
+      <article class="total-card primary">
+        <span>Основной заработок</span><strong id="mainTotal">0 ₽</strong>
+        <small>Смены · продажи · премии</small>
+      </article>
+      <article class="total-card secondary">
+        <span>Полный доход</span><strong id="fullTotal">0 ₽</strong>
+        <small>С учётом дополнительного дохода</small>
+      </article>
+    </section>
+
+    <section class="section-head compact"><div><div class="eyebrow">СЕГОДНЯ</div><h2 id="todayDate"></h2></div><button class="text-button" id="addShift">＋ Смена</button></section>
+    <section class="card shift-card" id="shiftCard">
+      <div class="empty-state">Смена ещё не добавлена</div>
+    </section>
+
+    <section class="section-head compact"><div><div class="eyebrow">БЫСТРОЕ ДОБАВЛЕНИЕ</div><h2>Продажи</h2></div></section>
+    <section class="tiles" id="salesTiles"><div class="empty-state">Добавь категории продаж в настройках</div></section>
+    <button class="extra-income" id="extraIncome"><span>＋</span><div><b>Дополнительный доход</b><small>Услуги и другие поступления</small></div><span class="chevron">›</span></button>
+    <section class="card history-card"><div class="section-head compact"><h2>Продажи за сегодня</h2><small class="muted">История</small></div><div id="salesHistory" class="sales-history"><div class="empty-state">Пока нет операций</div></div></section>
+    <button class="cash-tool" id="openCashCalc" type="button"><span class="cash-tool-icon">₽</span><span><b>Калькулятор кассы</b><small>Расчёт наличных в конце смены</small></span><strong>›</strong></button>
+
+    </div>
+
+    <section id="calendarScreen" class="screen secondary-screen">
+      <header class="topbar"><div><div class="eyebrow">ТВОЙ ГРАФИК</div><h1>Календарь</h1></div><button class="avatar" id="calendarAdd">＋</button></header>
+      <div class="section-head"><h2 id="calendarMonth">Месяц</h2><div class="month-nav"><button id="calPrev">‹</button><button id="calNext">›</button></div></div>
+      <div class="calendar-card card"><div class="calendar-weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div id="calendarGrid" class="calendar-grid"></div></div>
+      <div class="section-head compact calendar-date-head"><div><div class="eyebrow">ВЫБРАННАЯ ДАТА · ВСЕ МЕСТА РАБОТЫ</div><h2 id="selectedDateLabel">Выбери день</h2></div><div class="calendar-date-actions"><button class="text-button danger-text" id="calendarDeleteShift" type="button" hidden>Удалить смену</button><button class="text-button" id="calendarAddShift" type="button">＋ Смена</button></div></div>
+      <div class="card day-detail" id="calendarDayDetail"><div class="empty-state">Выбери дату в календаре</div></div>
+    </section>
+
+    <section id="analyticsScreen" class="screen secondary-screen">
+      <header class="topbar"><div><div class="eyebrow">ТВОИ РЕЗУЛЬТАТЫ</div><h1>Аналитика</h1></div></header>
+      <div class="period-pills"><button class="selected" data-analytics-period="month">Месяц</button><button data-analytics-period="year">Год</button><button data-analytics-period="all">Всё время</button></div><div class="analytics-month-nav" id="analyticsMonthNav"><button type="button" id="analyticsPrevMonth" aria-label="Предыдущий месяц">‹</button><strong id="analyticsMonthLabel"></strong><button type="button" id="analyticsNextMonth" aria-label="Следующий месяц">›</button></div>
+      <div class="totals analytics-totals"><article class="total-card primary"><span>Основной заработок</span><strong id="analyticsMain">0 ₽</strong><small>Смены · продажи · премии</small></article><article class="total-card secondary"><span>Полный доход</span><strong id="analyticsFull">0 ₽</strong><small>С дополнительным доходом</small></article></div>
+      <div class="card stat-card"><div class="eyebrow">СМЕНЫ</div><strong id="analyticsShifts">0</strong><small>Количество смен</small></div>
+      <div class="card stat-card"><div class="eyebrow">ПРОДАЖИ</div><strong id="analyticsSales">0 ₽</strong><small>Общая сумма продаж</small></div>
+      <div class="card stat-card"><div class="eyebrow">ДОПОЛНИТЕЛЬНЫЙ ДОХОД</div><strong id="analyticsExtra">0 ₽</strong><small>Отдельно от основного заработка</small></div>
+      <div class="card stat-card"><div class="eyebrow">ПО КАТЕГОРИЯМ</div><div id="analyticsCategories" class="category-stats">Пока нет операций</div></div>
+    </section>
+
+    <section id="settingsScreen" class="screen secondary-screen">
+      <header class="topbar"><div><div class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</div><h1>Настройки</h1></div></header>
+      <button type="button" class="profile-entry" id="openProfile"><span class="profile-avatar" id="profileAvatar">S</span><span class="profile-entry-copy"><b id="profileDisplayName">Мой профиль</b><small id="profileDisplayInfo">Имя и личная информация</small></span><strong>›</strong></button>
+      <div class="settings-group cloud-sync-card">
+        <div class="eyebrow">АККАУНТ И СИНХРОНИЗАЦИЯ</div>
+        <div id="cloudSyncStatus" class="cloud-sync-status">Синхронизация пока не настроена</div>
+        <div id="cloudAuthFields">
+          <label for="cloudEmail">Электронная почта</label><input id="cloudEmail" type="email" autocomplete="email" placeholder="name@example.com">
+          <label for="cloudPassword">Пароль</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Не менее 6 символов">
+          <div class="cloud-auth-actions">
+            <button type="button" class="submit" id="cloudSignIn">Войти</button>
+            <button type="button" class="secondary-action" id="cloudSignUp">Создать аккаунт</button>
+          </div>
+          <button type="button" class="text-button cloud-resend" id="cloudResendConfirmation">Отправить письмо подтверждения повторно</button>
+        </div>
+        <div id="cloudSignedIn" hidden><div id="cloudAccountEmail" class="muted"></div><button type="button" class="secondary-action" id="cloudSyncNow">Синхронизировать сейчас</button><div id="cloudConflictActions" class="cloud-conflict-actions" hidden><b>Найдены изменения с другого устройства</b><small>Чтобы ничего не потерять, Shiftly остановил автоматическую перезапись. Выбери, какую версию оставить.</small><button type="button" class="secondary-action" id="cloudUseRemote">Загрузить версию из облака</button><button type="button" class="danger-action" id="cloudKeepLocal">Оставить данные этого устройства</button></div><button type="button" class="danger-action" id="cloudSignOut">Выйти из аккаунта</button></div>
+        <small class="muted">После подключения один аккаунт будет работать на ноутбуке и нескольких телефонах. Данные разных аккаунтов изолированы.</small>
+      </div>
+      <div class="settings-group">
+        <div class="eyebrow">РАБОТА</div>
+        <button class="setting-row" id="settingsWorkplaces"><span><b>Мои места работы</b><small>Добавление, цвета и управление</small></span><strong>›</strong></button>
+        <button class="setting-row" id="settingsShift"><span><b>Оплата и график смен</b><small>Время работы, ставка за час или за день</small></span><strong>›</strong></button>
+        <button class="setting-row" id="settingsCategories"><span><b>Категории продаж</b><small>Создание категорий и процент начисления</small></span><strong>›</strong></button>
+      </div>
+      <div class="settings-group">
+        <div class="eyebrow">ВНЕШНИЙ ВИД</div>
+        <label class="setting-label" for="themeSelect">Цветовая тема</label><select id="themeSelect" class="theme-select"><option value="lavender">Лавандовая</option><option value="ocean">Океанская</option><option value="sage">Мятная</option><option value="sand">Янтарная</option><option value="graphite">Графитовая</option></select>
+      </div>
+      <div class="settings-group">
+        <div class="eyebrow">ДАННЫЕ</div>
+        <button class="setting-row" id="backupExport"><span><b>Создать резервную копию</b><small>Скачать файл со всеми данными</small></span><strong>↓</strong></button>
+        <label class="setting-row import-row"><span><b>Восстановить копию</b><small>Загрузить ранее сохранённый файл</small></span><strong>↑</strong><input type="file" id="backupImport" accept="application/json"></label>
+      </div>
+      <div class="settings-group export-settings">
+        <div class="eyebrow">ЭКСПОРТ ОТЧЁТОВ</div>
+        <label class="setting-label" for="exportPeriod">Период отчёта</label>
+        <select id="exportPeriod" class="theme-select"><option value="month">Текущий месяц</option><option value="year">Текущий год</option><option value="all">Всё время</option></select>
+        <label class="setting-label" for="exportWorkplace">Место работы</label>
+        <select id="exportWorkplace" class="theme-select"><option value="all">Все места работы</option></select>
+        <div class="export-actions"><button type="button" class="secondary-action" id="exportPdf">Сохранить в PDF</button><button type="button" class="submit" id="exportExcel">Скачать Excel</button></div>
+        <small class="muted" id="exportStatus">PDF откроется в окне печати — выбери «Сохранить как PDF».</small>
+      </div>
+      <div class="settings-group update-settings">
+        <div class="eyebrow">ОБНОВЛЕНИЕ ПРИЛОЖЕНИЯ</div>
+        <div id="updateStatus" class="update-status">Версия приложения: v30</div>
+        <button type="button" class="setting-row" id="checkForUpdates"><span><b>Проверить обновления</b><small>Проверить наличие новой версии Shiftly</small></span><strong>↻</strong></button>
+        <button type="button" class="submit" id="applyUpdate" hidden>Обновить Shiftly</button>
+      </div>
+      <div class="settings-group">
+        <div class="eyebrow">О ПРИЛОЖЕНИИ</div>
+        <div class="about-row"><b>Shiftly</b><small>Личный учёт смен и заработка · прототип</small></div>
+      </div>
+    </section>
+
+    <nav class="bottom-nav">
+      <button type="button" class="active" data-tab="homeScreen"><span>⌂</span>Главная</button>
+      <button type="button" data-tab="calendarScreen"><span>▦</span>Календарь</button>
+      <button type="button" data-tab="analyticsScreen"><span>▥</span>Аналитика</button>
+      <button type="button" data-tab="settingsScreen"><span>⚙</span>Настройки</button>
+    </nav>
+  </main>
+
+  <dialog id="workplaceDialog">
+    <form method="dialog" id="workplaceForm">
+      <div class="dialog-top"><div><div class="eyebrow">МОИ МЕСТА РАБОТЫ</div><h2 id="workplaceDialogTitle">Добавить место работы</h2></div><button class="close" value="cancel" aria-label="Закрыть">×</button></div>
+      <label for="workName">Название</label><input id="workName" maxlength="40" placeholder="Например, МегаФон" required>
+      <label for="workColor">Цвет в календаре</label><select id="workColor"><option value="#806bb0">Лавандовый</option><option value="#4c91b8">Голубой</option><option value="#659477">Зелёный</option><option value="#bd9564">Песочный</option><option value="#62616b">Графитовый</option></select>
+      <button class="submit" value="save">Сохранить место работы</button>
+      <button class="secondary-action" type="button" id="archiveWork">Архивировать</button>
+      <button class="danger-action" type="button" id="deleteWork">Удалить полностью</button>
+    </form>
+  </dialog>
+  <dialog id="entryDialog">
+    <form method="dialog" id="entryForm" novalidate>
+      <div class="dialog-top"><div><div class="eyebrow" id="dialogEyebrow">НОВАЯ ОПЕРАЦИЯ</div><h2 id="dialogTitle">Продажа</h2></div><button class="close" type="button" id="closeEntry" aria-label="Закрыть">×</button></div>
+      <label for="entryDate">Дата операции</label><input id="entryDate" type="date" required>
+      <label>Способ оплаты</label>
+      <div class="payment-choice"><button type="button" class="selected" data-payment="Карта">Карта</button><button type="button" data-payment="Наличные">Наличные</button></div>
+      <div id="normalAmountFields"><label for="amount">Сумма продажи, ₽</label><input id="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="Например, 2500" required></div>
+      <div id="fixedSaleFields" hidden><label for="fixedVariantSelect">Вариант товара</label><select id="fixedVariantSelect" class="theme-select"></select><label for="fixedQuantity">Количество</label><input id="fixedQuantity" type="number" min="1" step="1" value="1" inputmode="numeric"><div id="fixedSalePreview" class="fixed-preview"></div></div>
+      <label for="comment">Комментарий <span class="muted">(необязательно)</span></label>
+      <input id="comment" type="text" placeholder="Например, установка приложений">
+      <button class="submit" type="button" id="saveEntry">Готово</button>
+    </form>
+  </dialog>
+
+
+  <dialog id="workplacePicker">
+    <div class="dialog-top"><div><div class="eyebrow">МОИ МЕСТА РАБОТЫ</div><h2>Выбери место работы</h2></div><button class="close" id="closeWorkplacePicker">×</button></div>
+    <div id="workplaceTiles" class="workplace-tiles"></div>
+    <button class="add-workplace-tile" id="addWorkplaceTile">＋ Добавить место работы</button>
+  </dialog>
+
+
+  <dialog id="categorySettingsDialog">
+    <div class="dialog-top"><div><div class="eyebrow">НАСТРОЙКА ПРОДАЖ</div><h2>Категории продаж</h2></div><button class="close" type="button" id="closeCategorySettings">×</button></div>
+    <div class="muted">Категории создаются отдельно для каждого места работы. Для каждой задаётся процент начисления.</div>
+    <div id="categorySettingsList" class="category-settings-list"></div>
+    <button class="add-category-button" id="addCategory">＋ Добавить категорию</button>
+  </dialog>
+
+  <dialog id="categoryDialog">
+    <form method="dialog" id="categoryForm">
+      <div class="dialog-top"><div><div class="eyebrow">НАСТРОЙКА ПРОДАЖ</div><h2 id="categoryDialogTitle">Новая категория</h2></div><button class="close" type="button" id="closeCategory">×</button></div>
+      <label for="categoryName">Название категории</label><input id="categoryName" maxlength="35" placeholder="Например, Смартфоны" required>
+      <label>Способ начисления в зарплату</label>
+      <div class="payment-choice"><button type="button" class="selected" data-category-mode="percent">Процент</button><button type="button" data-category-mode="fixed">Фиксированная сумма</button></div>
+      <div id="percentFields"><label for="categoryPercent">Процент от суммы продажи, %</label><input id="categoryPercent" type="number" min="0" max="100" step="0.01" placeholder="Например, 2"><div class="muted">Например: продажа на 10 000 ₽ при 2% даст 200 ₽ в зарплату.</div></div>
+      <div id="fixedFields" hidden><div class="muted">Добавь варианты товара: сколько он стоит покупателю и сколько начисляется тебе в зарплату за одну штуку.</div><div id="fixedVariants" class="fixed-variants"></div><button type="button" class="add-variant-button" id="addVariant">＋ Добавить вариант</button></div>
+      <button class="submit" value="save">Сохранить категорию</button>
+      <button class="danger-action" type="button" id="deleteCategory">Удалить категорию</button>
+    </form>
+  </dialog>
+
+  <dialog id="shiftSettingsDialog">
+    <form method="dialog" id="shiftSettingsForm">
+      <div class="dialog-top"><div><div class="eyebrow">НАСТРОЙКИ МЕСТА РАБОТЫ</div><h2>Оплата и график</h2></div><button class="close" type="button" id="closeShiftSettings">×</button></div>
+      <label>Тип оплаты</label>
+      <div class="payment-choice"><button type="button" class="selected" data-default-pay="fixed">За день</button><button type="button" data-default-pay="hourly">За час</button></div>
+      <label for="defaultRate" id="defaultRateLabel">Сумма за смену, ₽</label><input id="defaultRate" type="number" min="0" step="1" placeholder="Например, 3000" required>
+      <div class="form-grid">
+        <div><label for="defaultStart">Начало работы</label><input id="defaultStart" type="time" value="10:00" required></div>
+        <div><label for="defaultEnd">Окончание работы</label><input id="defaultEnd" type="time" value="20:00" required></div>
+      </div>
+      <label for="defaultBreak">Перерыв, минут</label><input id="defaultBreak" type="number" min="0" value="60">
+      <button class="submit" value="save">Сохранить настройки</button>
+    </form>
+  </dialog>
+  <dialog id="profileDialog">
+    <form method="dialog" id="profileForm">
+      <div class="dialog-top"><div><div class="eyebrow">ЛИЧНАЯ ИНФОРМАЦИЯ</div><h2>Профиль</h2></div><button class="close" type="button" id="closeProfile">×</button></div>
+      <label for="profileName">Имя</label><input id="profileName" type="text" maxlength="50" placeholder="Как к тебе обращаться">
+      <button class="submit" type="button" id="saveProfile">Сохранить</button>
+    </form>
+  </dialog>
+
+  <dialog id="bulkShiftDialog">
+    <form method="dialog" id="bulkShiftForm">
+      <div class="dialog-top"><div><div class="eyebrow">ПЛАНИРОВАНИЕ</div><h2>Добавить смены</h2></div><button class="close" id="closeBulkShift" value="cancel">×</button></div>
+      <p class="muted">Выбери период и дни недели. Смены добавятся с настройками выбранного места работы.</p>
+      <div class="form-grid">
+        <div><label for="bulkStart">С даты</label><input id="bulkStart" type="date" required></div>
+        <div><label for="bulkEnd">По дату</label><input id="bulkEnd" type="date" required></div>
+      </div>
+      <div class="quick-periods"><button type="button" id="bulkThisMonth">Текущий месяц</button><button type="button" id="bulkNextMonth">Следующий месяц</button></div>
+      <label>Дни недели</label>
+      <div class="weekday-picks">
+        <label><input type="checkbox" value="1" checked> Пн</label><label><input type="checkbox" value="2" checked> Вт</label><label><input type="checkbox" value="3" checked> Ср</label><label><input type="checkbox" value="4" checked> Чт</label><label><input type="checkbox" value="5" checked> Пт</label><label><input type="checkbox" value="6"> Сб</label><label><input type="checkbox" value="0"> Вс</label>
+      </div>
+      <button class="submit" value="save">Добавить смены за период</button>
+    </form>
+  </dialog>
+  <dialog id="shiftDialog">
+    <form method="dialog" id="shiftForm">
+      <div class="dialog-top"><div><div class="eyebrow">УЧЁТ СМЕНЫ</div><h2 id="shiftDialogTitle">Добавить смену</h2></div><button class="close" id="closeShift" value="cancel">×</button></div>
+      <label for="shiftDate">Дата</label><input id="shiftDate" type="date" required>
+      <div class="form-grid">
+        <div><label for="shiftStart">Начало</label><input id="shiftStart" type="time" value="10:00" required></div>
+        <div><label for="shiftEnd">Окончание</label><input id="shiftEnd" type="time" value="20:00" required></div>
+      </div>
+      <label for="shiftBreak">Перерыв, минут</label><input id="shiftBreak" type="number" min="0" value="60">
+      <label>Тип оплаты</label>
+      <div class="payment-choice"><button type="button" class="selected" data-shift-pay="fixed">За смену</button><button type="button" data-shift-pay="hourly">Почасовая</button></div>
+      <label for="shiftRate">Сумма за смену / ставка в час, ₽</label><input id="shiftRate" type="number" min="0" step="1" placeholder="Например, 3000" required>
+      <div class="muted" id="shiftCalc">Отработанное время и заработок рассчитаются автоматически.</div>
+      <button class="submit" value="save">Сохранить смену</button><button type="button" class="shift-remove" id="deleteShift" hidden>Удалить смену</button>
+    </form>
+  </dialog>
+  <dialog id="cashCalcDialog">
+    <div class="dialog-top"><div><div class="eyebrow">ЗАКРЫТИЕ СМЕНЫ</div><h2>Калькулятор кассы</h2></div><button class="close" type="button" id="closeCashCalc" aria-label="Закрыть калькулятор">×</button></div>
+    <p class="cash-context" id="cashCalcContext">Суммы за сегодня автоматически берутся из операций выбранного места работы.</p>
+    <label for="cashOpening">Деньги в кассе на начало смены, ₽</label><input id="cashOpening" type="number" min="0" step="0.01" placeholder="Введи начальный остаток">
+    <label for="cashCard">Оплата картой, ₽</label><input id="cashCard" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+    <label for="cashPaid">Оплата наличными, ₽</label><input id="cashPaid" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+    <label for="cashExtra">Дополнительный доход, ₽</label><input id="cashExtra" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+    <button class="secondary-action cash-refresh" type="button" id="cashResetAmounts">Подставить суммы из операций</button>
+    <div class="cash-results"><div><span>К выдаче из кассы наличными</span><strong id="cashToGive">0 ₽</strong></div><div><span>Остаток кассы</span><strong id="cashRemaining">0 ₽</strong></div></div>
+    <small class="muted">Суммы автоматически подставляются из записей за сегодня, но их можно вручную поправить. Кнопка выше возвращает фактические суммы из операций. Расчёт не меняет зарплату или историю.</small>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="cloud-sync.js"></script>
+</body>
+</html>
