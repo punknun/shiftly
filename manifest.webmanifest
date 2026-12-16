@@ -4,10 +4,18 @@
   "description": "Личный учёт смен, продаж и заработка",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f7f5fb",
-  "theme_color": "#f7f5fb",
+  "background_color": "#F8F2FF",
+  "theme_color": "#F8F2FF",
   "icons": [
-    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},
-    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
